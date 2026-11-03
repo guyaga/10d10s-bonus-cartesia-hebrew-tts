@@ -1,0 +1,52 @@
+# Cartesia Hebrew TTS: a Claude Code skill
+
+**Hebrew voiceovers in your own cloned voice, with the pronunciation handled: nikud where it matters, numbers as spoken words, and a check of every word after each take.**
+
+![cover](assets/cover.jpg)
+
+> קריינות בעברית בקול שלכם, עם Cartesia Sonic 3.6. רוב הטעויות של קול AI בעברית הן הגייה: בלי ניקוד המודל מנחש תנועות, מין ומספרים. הסקיל מכין את הטקסט, מייצר את הקול, נותן ל-Gemini להקשיב ולמצוא כל מילה שיצאה לא נכון, מתקן רק אותה, וזוכר את התיקון לפעם הבאה.
+
+1. **Prepare**: numbers, times and prices become spoken words, and ambiguous words get nikud
+2. **Speak**: Cartesia Sonic 3.6 in your cloned voice or a stock voice, WAV or MP3
+3. **Check**: Gemini listens and reports every word that came out wrong
+4. **Fix**: only the failed words, at most 3 rounds
+5. **Remember**: real fixes go into your personal pronunciation list
+
+## Install
+
+Paste into Claude Code:
+
+```
+Install the Cartesia Hebrew TTS skill: clone https://github.com/guyaga/10d10s-bonus-cartesia-hebrew-tts into ~/.claude/skills/cartesia-hebrew-tts (git pull there if it already exists). Install git or Node 20+ yourself if they are missing on this computer. Then follow the skill's "First run" section step by step: talk to me in Hebrew, in plain words, and wait for me after each step. Never ask me to paste an API key into this chat: run node scripts/doctor.mjs --keys so I can paste them into the key file. When doctor says READY, make one short test line and tell me where to listen to it.
+```
+
+Then just ask: *"Make a voiceover from this script"*.
+
+## What you need
+
+| | Needed | Notes |
+|---|---|---|
+| A Cartesia account and `CARTESIA_API_KEY` | Required | play.cartesia.ai. The free plan works. |
+| `GEMINI_API_KEY` | Required | Checks every word. The same key from Day 1 of the course. |
+| A voice | Required | Clone your own from a 30 to 60 second clip, or pick a stock voice. |
+| Node 20+, git | Installed for you | No other packages. |
+
+Keys go in `~/.cartesia-tts/.env` (`doctor.mjs --keys` opens it in a text editor) or in environment variables.
+
+## What it costs
+
+1 Cartesia credit per character, about 750 to 800 credits per minute of audio. The free plan includes 20,000 credits a month and instant voice cloning, for evaluation and personal use. Commercial use needs a paid plan, from $5 a month. Current details are on [Cartesia's pricing page](https://www.cartesia.ai/pricing). The check runs on your Gemini key.
+
+## Privacy
+
+Clone only your own voice, or a voice whose owner gave clear permission.
+
+## The scripts
+
+| Script | What it does |
+|---|---|
+| `scripts/doctor.mjs` | free check of the keys and voice, ends with READY or what to fix; `--keys` opens the key file |
+| `scripts/voices.mjs` | lists voices (`--mine`, `--language he`), `--set-default <id>` |
+| `scripts/clone.mjs` | an instant voice clone from one clip |
+| `scripts/speak.mjs` | script to audio, with `--check` |
+| `scripts/check.mjs` | checks any existing take against its script |

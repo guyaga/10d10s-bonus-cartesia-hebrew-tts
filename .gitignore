@@ -1,0 +1,6 @@
+.env
+node_modules/
+*.wav
+*.mp3
+*.check.json
+*.sent.txt
