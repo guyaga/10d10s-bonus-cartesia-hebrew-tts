@@ -35,9 +35,9 @@ Talk to the user in their language, in plain words, and wait for them after each
    ```
    node scripts/speak.mjs <name>.txt <name>.wav --check
    ```
-   Add `--emotion none`, `--speed 1.0` or `--voice <id>` if asked. Use a `.mp3` output name for MP3. It also writes `<name>.wav.sent.txt` (the exact text sent) and `<name>.wav.check.json` (the report). Exit code 2 means the check found errors.
+   Add `--emotion none`, `--speed 1.0` or `--voice <id>` if asked. Use a `.mp3` output name for MP3. It also writes `<name>.wav.sent.txt` (the exact text sent). `--check` is the shared voice check (below): it writes `voice_check.json` next to the audio and retakes a failing take by itself (2 rounds). Exit code 2 means it still found errors. Add `--vowels` for a second opinion from Gemini on vowels and stress (`<name>.wav.check.json`), useful for words with two readings.
 4. **Fix only what failed.** The check can flag a word that was said correctly, so first compare `heard_as` with the reading you intended, and ignore the report for that word if they match. For each real error, correct it in `<name>.txt` and regenerate. In order of preference: add or correct full nikud, then respell it, then swap in a synonym. Stop after 3 rounds and report what remains, because more retries rarely help and each one uses credits.
-5. **Remember real fixes.** If a word needed a fix and always means the same thing, add it to `~/.cartesia-tts/lexicon.json` (create the file if needed), which is applied automatically on every run:
+5. **Remember real fixes.** The check saves a spelling that made a take pass to the shared list `~/.voice-check/pronunciation.json` (every Sparta voice skill reads it). Add one by hand with `node scripts/voicecheck/vc.mjs say "word=spelling"`. For Cartesia-only spellings (nikud that suits this voice), use `~/.cartesia-tts/lexicon.json` (create the file if needed). Both are applied automatically on every run:
    ```json
    [{ "text": "גוללים", "say": "גּוֹלְלִים" }]
    ```
@@ -48,11 +48,12 @@ Talk to the user in their language, in plain words, and wait for them after each
 
 Generate one take at a time, because Cartesia limits concurrent requests by plan.
 
-## Check an existing take
+## Voice check (before the voice goes into a video)
 
-```
-node scripts/check.mjs <audio> <script.txt> --json report.json
-```
+It is the same check in every Sparta skill that speaks (`scripts/voicecheck/`, details in `VOICE-CHECK.md` there; it runs the `ai-voice-audio` copy when that one is newer). It listens back (ElevenLabs Scribe v3, or Gemini with only `GEMINI_API_KEY`), shows a table `line | wrote | heard | problem | fix`, retakes only the failing lines (2 rounds at most), and saves the spelling that fixed a word to `~/.voice-check/pronunciation.json`, so it comes out right next time. Rows marked (listen) pass but need one listen (two readings, stress). Add a spelling by hand with `vc.mjs say "word=spelling"`; keep a flagged take the user listened to with `vc.mjs accept --audio <file>`. Not Hebrew: `--lang en` still catches wrong, missing and extra words. Cost: under $0.01 for a 45 s film. Before a video skill pays for an avatar or lip-sync, it runs `vc.mjs gate --audio <file>`: GO only for this exact take.
+
+Check an existing take: `node scripts/voicecheck/vc.mjs check --script <script.txt> --audio <audio>`.
+Gemini vowel review only: `node scripts/check.mjs <audio> <script.txt> --json report.json`.
 
 ## Clone a voice
 
@@ -70,6 +71,6 @@ Pro Voice Clones need 30+ minutes of audio and a higher plan. They improve liken
 
 ## What it costs
 
-Sonic uses 1 credit per character, about 750 to 800 credits per minute of audio. Cartesia's free plan includes 20,000 credits a month and instant voice cloning, for evaluation and personal use. Commercial use needs a paid plan, from $5 a month. Current details: https://www.cartesia.ai/pricing. The Gemini check runs on the user's Gemini key.
+Sonic uses 1 credit per character, about 750 to 800 credits per minute of audio. Cartesia's free plan includes 20,000 credits a month and instant voice cloning, for evaluation and personal use. Commercial use needs a paid plan, from $5 a month. Current details: https://www.cartesia.ai/pricing. The voice check uses ElevenLabs Scribe when an ElevenLabs key is there, otherwise the user's Gemini key; under $0.01 a minute.
 
 Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.

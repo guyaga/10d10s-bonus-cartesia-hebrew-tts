@@ -21,6 +21,7 @@
 - **Cost:** 1 Cartesia credit per character, about 750-800 credits per minute of audio. The free plan includes 20,000 credits a month (personal use); commercial use needs a paid plan from $5 a month. The check uses your Gemini key.
 - **Time:** about a minute for a short line, including the check (estimated); a 30-60 second clip for a clone.
 - **Works with:** ai-voice-audio (ElevenLabs), gemini-tts, explainer-video, twin-studio, ultimate-subs-maker.
+- **Voice check:** before a take is handed on, the voice is heard back and compared with the script (the shared Sparta voice check): a table of written / heard / fix, retakes of only the failing lines, and fixes saved to your pronunciation list for next time. Uses your ElevenLabs key (Scribe) or your Gemini key, under $0.01 a film.
 - **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-bonus-cartesia-hebrew-tts ~/.claude/skills/cartesia-hebrew-tts`
 
 ## Install
