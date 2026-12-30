@@ -12,6 +12,17 @@
 4. **Fix**: only the failed words, at most 3 rounds
 5. **Remember**: real fixes go into your personal pronunciation list
 
+## At a glance
+
+- **What it makes:** Hebrew voiceover files (WAV or MP3) from your script, in your own cloned voice or a stock voice, with every word checked for pronunciation.
+- **Good for:** narration for reels and explainers in your own voice; Hebrew lines full of numbers, times and prices; fixing one mispronounced word without redoing the whole take; making an instant voice clone from a short clip.
+- **Models and tools:** Cartesia Sonic 3.6 for the voice and instant cloning, Gemini 3.7 Flash to listen and check every word (Gemini 3.1 Pro as a fallback).
+- **What you need:** Node 20+ and git (no other packages), a Cartesia account and `CARTESIA_API_KEY` (from play.cartesia.ai, the free plan works), and `GEMINI_API_KEY`. No CLI to install; `node scripts/doctor.mjs --keys` opens the key file for you. It does not run without both keys.
+- **Cost:** 1 Cartesia credit per character, about 750-800 credits per minute of audio. The free plan includes 20,000 credits a month (personal use); commercial use needs a paid plan from $5 a month. The check uses your Gemini key.
+- **Time:** about a minute for a short line, including the check (estimated); a 30-60 second clip for a clone.
+- **Works with:** ai-voice-audio (ElevenLabs), gemini-tts, explainer-video, twin-studio, ultimate-subs-maker.
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-bonus-cartesia-hebrew-tts ~/.claude/skills/cartesia-hebrew-tts`
+
 ## Install
 
 Paste into Claude Code:
@@ -50,3 +61,7 @@ Clone only your own voice, or a voice whose owner gave clear permission.
 | `scripts/clone.mjs` | an instant voice clone from one clip |
 | `scripts/speak.mjs` | script to audio, with `--check` |
 | `scripts/check.mjs` | checks any existing take against its script |
+
+---
+
+Made by Guy Aga for **Sparta by Guyaga**, the Hebrew-first AI club at https://guyaga.club. Members get the step-by-step video for this skill, the courses, hourly AI news and the community.

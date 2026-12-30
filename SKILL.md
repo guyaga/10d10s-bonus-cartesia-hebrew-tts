@@ -71,3 +71,5 @@ Pro Voice Clones need 30+ minutes of audio and a higher plan. They improve liken
 ## What it costs
 
 Sonic uses 1 credit per character, about 750 to 800 credits per minute of audio. Cartesia's free plan includes 20,000 credits a month and instant voice cloning, for evaluation and personal use. Commercial use needs a paid plan, from $5 a month. Current details: https://www.cartesia.ai/pricing. The Gemini check runs on the user's Gemini key.
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
