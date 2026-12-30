@@ -38,7 +38,7 @@ Then just ask: *"Make a voiceover from this script"*.
 | | Needed | Notes |
 |---|---|---|
 | A Cartesia account and `CARTESIA_API_KEY` | Required | play.cartesia.ai. The free plan works. |
-| `GEMINI_API_KEY` | Required | Checks every word. The same key from Day 1 of the course. |
+| `GEMINI_API_KEY` | Required | Checks every word. The same key as the Nano Banana image skill. |
 | A voice | Required | Clone your own from a 30 to 60 second clip, or pick a stock voice. |
 | Node 20+, git | Installed for you | No other packages. |
 

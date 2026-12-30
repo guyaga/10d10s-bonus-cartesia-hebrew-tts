@@ -16,7 +16,7 @@ Talk to the user in their language, in plain words, and wait for them after each
 1. Run `node scripts/doctor.mjs`. It is free. It prints READY, or what to fix.
 2. **Keys:** if one is missing, run `node scripts/doctor.mjs --keys`. It opens the key file in a text editor, where the user pastes:
    - `CARTESIA_API_KEY`, from play.cartesia.ai (API keys). A free account works.
-   - `GEMINI_API_KEY`, from aistudio.google.com (the same key from Day 1 of the course).
+   - `GEMINI_API_KEY`, from aistudio.google.com (the same key as the Nano Banana image skill).
 
    Never ask the user to paste a key into the chat, and never print a key.
 3. **Voice:** ask whether they want to clone their own voice (see "Clone a voice") or use a stock voice for now (`node scripts/voices.mjs --language he`, then `--set-default <id>`).
